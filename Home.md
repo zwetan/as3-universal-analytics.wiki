@@ -25,3 +25,9 @@ Non Goals
 There is no plan to support a JavaScript Bridge with `analytics.js`.
 
 It is out of question to port the library to ActionScript 2.0 (feel free to fork the project).
+
+
+Documentation
+-------------
+
+TODO
