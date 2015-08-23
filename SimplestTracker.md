@@ -141,3 +141,26 @@ It is described here [URL Encoding Values](https://developers.google.com/analyti
 > `dp=%2Fmy%20page%20%E2%82%AC`  
 > If any of the characters are encoded incorrectly, they will be replaced with the unicode replacement character `xFFFD`.
 
+And then come ECMAScript history and ActionScript 3.0 ...
+
+In AS3 you have basically 3 different way to URL Encode stuff
+
+  - the [escape()](http://help.adobe.com/en_US/FlashPlatform/reference/actionscript/3/package.html#escape()) function  
+    Converts the parameter to a string and encodes it in a URL-encoded format, where most nonalphanumeric characters are replaced with `%` hexadecimal sequences. 
+  - the [encodeURI()](http://help.adobe.com/en_US/FlashPlatform/reference/actionscript/3/package.html#encodeURI()) function  
+    Encodes a string into a valid URI (Uniform Resource Identifier).  
+    Converts a complete URI into a string in which all characters are encoded as UTF-8 escape sequences unless a character belongs to a small group of basic characters.
+  - the [encodeURIComponent()](http://help.adobe.com/en_US/FlashPlatform/reference/actionscript/3/package.html#encodeURIComponent()) function  
+    Encodes a string into a valid URI component.  
+    Converts a substring of a URI into a string in which all characters are encoded as UTF-8 escape sequences unless a character belongs to a very small group of basic characters.
+
+and the nuance between them is subtle ...
+
+To keep a long story short, you really need to follow [RFC 2396](http://www.ietf.org/rfc/rfc2396.txt), read a bit O'Reilly's "HTML: The Definitive Guide" (page 164), and then you understand you need to use `encodeURIComponent()`.
+
+For example, you would do that
+```as3
+var payload:String = "";
+    payload += "dp=" + encodeURIComponent( "/my page €" );
+```
+
