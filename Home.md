@@ -1,0 +1,27 @@
+Welcome to the **as3-universal-analytics** project.
+
+Minimum Requirement
+-------------------
+
+This library require **Flash Player 11.0**  and/or **AIR 3.0** (both released on 04/10/2011).
+
+This library can also work on the command line and server side with [RedTamarin](https://github.com/Corsaair/redtamarin) (released on 25/10/2014).
+
+It is possible to backport the library for earlier versions (FP 10.0 and AIR 2.0),  
+you will need to provide your own implementation of  
+`google.analytics.utils.generateUUID()`.
+
+
+Legacy
+------
+
+If you absolutely need support for **Flash Player 9.0**  
+you can use the library [gaforflash](https://code.google.com/p/gaforflash/), which is now considered legacy (old!).
+
+
+Non Goals
+---------
+
+There is no plan to support a JavaScript Bridge with `analytics.js`.
+
+It is out of question to port the library to ActionScript 2.0 (feel free to fork the project).
