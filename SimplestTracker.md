@@ -164,3 +164,25 @@ var payload:String = "";
     payload += "dp=" + encodeURIComponent( "/my page €" );
 ```
 
+A longer example would be
+```as3
+var trackingID:String = "UA-123456-0";
+var clientID:String   = generateUUID();
+
+var payload:Array = [];
+    payload.push( "v=1" );
+    payload.push( "tid=" + trackingID );
+    payload.push( "cid=" + clientID );
+    payload.push( "t=pageview" );
+    payload.push( "dh=mydomain.com" );
+    payload.push( "dp=" + encodeURIComponent( "/my page €" ) );
+    payload.push( "dt=" + encodeURIComponent( "My Page Title with €" ) );
+
+var data:String = payload.join( "&" );
+```
+
+
+An HTTP POST or GET
+-------------------
+
+TODO
