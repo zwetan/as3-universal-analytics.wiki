@@ -72,3 +72,72 @@ Why best ?
   - it generates a valid [UUID v4](https://en.wikipedia.org/wiki/Universally_unique_identifier#Version_4_.28random.29)
   - it follow to the letter the [Measurement Protocol Client ID](https://developers.google.com/analytics/devguides/collection/protocol/v1/parameters#cid) documentation, eg. "The value of this field should be a random UUID (version 4) as described in [http://www.ietf.org/rfc/rfc4122.txt](http://www.ietf.org/rfc/rfc4122.txt)"
 
+That said, you could use different way to generate this Client ID.
+
+Basically, it just need to be a random sequence to anonymously identify a particular user, device or browser instance, we could then reuse what we were doing for **gaforflash**:
+```as3
+function generate32bitRandom():int
+{
+    return Math.round( Math.random() * 0x7fffffff );
+}
+
+function generateHash( input:String ):int
+{
+    var hash:int      = 1;
+    var leftMost7:int = 0;
+    var pos:int;
+    var current:int;
+    
+    if(input != null && input != "")
+    {
+        hash = 0;
+        
+        for( pos = input.length - 1 ; pos >= 0 ; pos-- )
+        {
+            current   = input.charCodeAt(pos);
+            hash      = ((hash << 6) & 0xfffffff) + current + (current << 14);
+            leftMost7 = hash & 0xfe00000;
+            
+            if(leftMost7 != 0)
+            {
+                hash ^= leftMost7 >> 21;
+            }
+        }
+    }
+    
+    return hash;
+}
+
+function generateUserDataHash():Number
+{
+    var data:String = "";
+        data += Capabilities.cpuArchitecture;
+        data += Capabilities.language;
+        data += Capabilities.manufacturer;
+        data += Capabilities.os;
+        data += Capabilities.screenColor;
+        data += Capabilities.screenDPI;
+        data += Capabilities.screenResolutionX + "x" + Capabilities.screenResolutionY;
+
+    return generateHash( data );
+}
+
+function getClientID():Number
+{
+    var cid:Number = (generate32bitRandom() ^ generateUserDataHash()) * 0x7fffffff;
+    return cid;
+}
+```
+
+
+Well Formatted Payload Data
+---------------------------
+
+It is all about following the rules of the [Measurement Protocol Parameter Reference](https://developers.google.com/analytics/devguides/collection/protocol/v1/parameters) but most importantly how to encode them correctly.
+
+It is described here [URL Encoding Values](https://developers.google.com/analytics/devguides/collection/protocol/v1/reference#encoding) with the following
+> All values sent to Google Analytics must be both UTF-8 and [URL Encoded](http://en.wikipedia.org/wiki/Percent-encoding).
+> To send the key `dp` with the value `/my page €`, you will first need to make sure this is UTF-8 encoded, then url encoded, resulting in the final string:
+> `dp=%2Fmy%20page%20%E2%82%AC`
+> If any of the characters are encoded incorrectly, they will be replaced with the unicode replacement character `xFFFD`.
+
