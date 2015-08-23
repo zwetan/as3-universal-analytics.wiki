@@ -136,8 +136,8 @@ Well Formatted Payload Data
 It is all about following the rules of the [Measurement Protocol Parameter Reference](https://developers.google.com/analytics/devguides/collection/protocol/v1/parameters) but most importantly how to encode them correctly.
 
 It is described here [URL Encoding Values](https://developers.google.com/analytics/devguides/collection/protocol/v1/reference#encoding) with the following
-> All values sent to Google Analytics must be both UTF-8 and [URL Encoded](http://en.wikipedia.org/wiki/Percent-encoding).
-> To send the key `dp` with the value `/my page €`, you will first need to make sure this is UTF-8 encoded, then url encoded, resulting in the final string:
-> `dp=%2Fmy%20page%20%E2%82%AC`
+> All values sent to Google Analytics must be both UTF-8 and [URL Encoded](http://en.wikipedia.org/wiki/Percent-encoding).  
+> To send the key `dp` with the value `/my page €`, you will first need to make sure this is UTF-8 encoded, then url encoded, resulting in the final string:  
+> `dp=%2Fmy%20page%20%E2%82%AC`  
 > If any of the characters are encoded incorrectly, they will be replaced with the unicode replacement character `xFFFD`.
 
