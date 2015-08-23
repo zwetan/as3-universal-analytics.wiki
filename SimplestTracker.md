@@ -11,6 +11,19 @@ As you can see in the [Measurement Protocol Developer Guide](https://developers.
 to send data to Google Analytics servers you need 3 things:
 
   - a client ID
-  - well formatted payload data
+  - a well formatted payload
   - an HTTP POST or GET
 
+
+The Client ID
+-------------
+
+As explained in [Required Values For All Hits](https://developers.google.com/analytics/devguides/collection/protocol/v1/reference#required), you need 4 required values each time you send a request, 
+all the rest is optional, but if one of those 4 is missing your request will fail.
+
+The **protocol version** is a piece of cake, just use `v=1`.
+
+The **Tracking ID** is quite easy too, you get it from the Google Analytics panel, something following this format `UA-XXXX-Y`.
+
+The **Hit Type** is one of the following strings: `pageview`, `screenview`, `event`, etc. 
+(documented here [Hit Type](https://developers.google.com/analytics/devguides/collection/protocol/v1/parameters#t)).
