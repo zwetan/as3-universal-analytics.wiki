@@ -62,3 +62,13 @@ else
     cid = so.data.clientid; //found so we reuse it
 }
 ```
+
+For the Client ID generation, the best method we know of is the implementation you can find here 
+`google.analytics.utils.generateUUID()`.
+
+Why best ?
+
+  - it reuses [flash.crypto.generateRandomBytes](http://help.adobe.com/en_US/FlashPlatform/reference/actionscript/3/flash/crypto/package.html#generateRandomBytes()), eg. "The random sequence is generated using cryptographically strong functions provided by the operating system."
+  - it generates a valid [UUID v4](https://en.wikipedia.org/wiki/Universally_unique_identifier#Version_4_.28random.29)
+  - it follow to the letter the [Measurement Protocol Client ID](https://developers.google.com/analytics/devguides/collection/protocol/v1/parameters#cid) documentation, eg. "The value of this field should be a random UUID (version 4) as described in [http://www.ietf.org/rfc/rfc4122.txt](http://www.ietf.org/rfc/rfc4122.txt)"
+
