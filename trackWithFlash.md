@@ -4,11 +4,14 @@ Tracking with Flash Player plugin
 For when you want to track from a SWF file.
 
 **Use Cases**
-  - on the web or online
+  - on the web or online or local
   - a SWF file embedded in an online HTML page  
     using either the `http://` or `https://` protocols
   - a SWF file embedded in a local HTML page  
     using the `file://` protocol
+  - a SWF file running locally  
+    from Flash CS, FlashCC, Flash Builder,  
+    Standalone Flash Player, etc.
   - a SWF file embedded in a projector
 
 **Limitations**
