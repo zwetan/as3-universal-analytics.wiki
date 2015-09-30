@@ -15,6 +15,7 @@ For when you want to track from the command line.
 
 **Limitations**
   - the domain will default to `localhost`
+  - `https://` connections over SSL are not supported yet
   - maybe some issues with firewall
 
 **Optionals**
