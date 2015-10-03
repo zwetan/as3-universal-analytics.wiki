@@ -14,7 +14,8 @@ Documentation
 Some intro here.
 
 [The simplest possible Tracker](SimplestTracker)  
-A simple implementation with the essentials explained, if you want to understand how the measurement protocol works.
+A simple implementation with the essentials explained,  
+if you want to understand how the measurement protocol works.
 
 [Web Property vs App Property](WebVsAppProperty)  
 The blurry line between Google Analytics properties.
