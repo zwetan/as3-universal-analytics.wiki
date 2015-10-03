@@ -3,6 +3,9 @@ Welcome to the **as3-universal-analytics** project.
 This is basically Google Universal Analytics for ActionScript 3.0  
 we also refer to this project as **uanalytics** for short.
 
+The current and latest version is **uanalytics v0.8**  
+you can [download it here](https://github.com/zwetan/as3-universal-analytics/releases)
+
 Minimum Requirement
 -------------------
 
@@ -16,6 +19,9 @@ with [RedTamarin](https://github.com/Corsaair/redtamarin) and/or [as3shebang](ht
 It is possible to backport the library for earlier versions (FP 10.0 and AIR 2.0),  
 you will need to provide your own implementation of  
 `libraries.uanalytics.utils.generateUUID()`.
+
+It is even possible to backport the library for much earlier versions (FP 9.0 and AIR 1.0),  
+you will need to rewrite the code without using the `Vector` class.
 
 
 Legacy
@@ -55,3 +61,21 @@ For when you want to track from the command line.
 
 
 TODO
+
+
+Support
+-------
+
+Not only I have a spent some time writing the code, I have also put quite some time writing the documentation, please do read the documentation first.
+
+If you still encounter problems, and/or things do not work, and/or any other kind of problems  
+please do not send me direct email or direct twitter/google+/facebook messages  
+[Create a new issue](https://github.com/zwetan/as3-universal-analytics/issues/new) instead.
+
+
+Misc.
+-----
+
+If you like this analytic library and want to show your appreciation  
+please star this Github project, and mucho thanks for that.
+
