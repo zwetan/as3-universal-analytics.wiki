@@ -1,15 +1,21 @@
 Welcome to the **as3-universal-analytics** project.
 
+This is basically Google Universal Analytics for ActionScript 3.0  
+we also refer to this project as **uanalytics** for short.
+
 Minimum Requirement
 -------------------
 
-This library require **Flash Player 11.0**  and/or **AIR 3.0** (both released on 04/10/2011).
+This library require **Flash Player 11.0**  and/or **AIR 3.0**  
+(both released on 04/10/2011).
 
-This library can also work on the command line and server side with [RedTamarin](https://github.com/Corsaair/redtamarin) (released on 25/10/2014).
+This library can also work on the command line and server side  
+with [RedTamarin](https://github.com/Corsaair/redtamarin) and/or [as3shebang](https://github.com/Corsaair/as3shebang)  
+(both released on 25/10/2014).
 
 It is possible to backport the library for earlier versions (FP 10.0 and AIR 2.0),  
 you will need to provide your own implementation of  
-`google.analytics.utils.generateUUID()`.
+`libraries.uanalytics.utils.generateUUID()`.
 
 
 Legacy
