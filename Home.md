@@ -6,6 +6,34 @@ we also refer to this project as **uanalytics** for short.
 The current and latest version is **uanalytics v0.8**  
 you can [download it here](https://github.com/zwetan/as3-universal-analytics/releases)
 
+
+Documentation
+-------------
+
+[Getting started with Google Universal Analytics](getting-started)  
+Some intro here.
+
+[The simplest possible Tracker](SimplestTracker)  
+A simple implementation with the essentials explained, if you want to understand how the measurement protocol works.
+
+[Web Property vs App Property](WebVsAppProperty)  
+The blurry line between Google Analytics properties.
+
+[Tracking with Flash Player plugin](trackWithFlash)  
+For when you want to track from a SWF file.
+
+
+[Tracking with AIR](trackWithAIR)  
+For when you want to track from an AIR application.
+
+
+[Tracking with Redtamarin](trackWithRedtamarin)  
+For when you want to track from the command line.
+
+
+TODO
+
+
 Minimum Requirement
 -------------------
 
@@ -37,30 +65,6 @@ Non Goals
 There is no plan to support a JavaScript Bridge with `analytics.js`.
 
 It is out of question to port the library to ActionScript 2.0 (feel free to fork the project).
-
-
-Documentation
--------------
-
-[The simplest possible Tracker](SimplestTracker)  
-A simple implementation with the essentials explained, if you want to understand how the measurement protocol works.
-
-[Web Property vs App Property](WebVsAppProperty)  
-The blurry line between Google Analytics properties.
-
-[Tracking with Flash Player plugin](trackWithFlash)  
-For when you want to track from a SWF file.
-
-
-[Tracking with AIR](trackWithAIR)  
-For when you want to track from an AIR application.
-
-
-[Tracking with Redtamarin](trackWithRedtamarin)  
-For when you want to track from the command line.
-
-
-TODO
 
 
 Support
