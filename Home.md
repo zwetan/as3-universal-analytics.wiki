@@ -71,7 +71,7 @@ It is out of question to port the library to ActionScript 2.0 (feel free to fork
 Support
 -------
 
-Not only I have a spent some time writing the code, I have also put quite some time writing the documentation, please do read the documentation first.
+Not only I have a spent some time writing the code, I have also put quite some time writing the documentation, please do read the [documentation](#documentation) first.
 
 If you still encounter problems, and/or things do not work  
 please do not send me direct email or direct twitter/google+/facebook messages  
