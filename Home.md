@@ -10,6 +10,8 @@ you can [download it here](https://github.com/zwetan/as3-universal-analytics/rel
 Documentation
 -------------
 
+Each release contains the source code HTML documentation with examples and usages.
+
 [Getting started with Google Universal Analytics](getting-started)  
 Some intro here.
 
