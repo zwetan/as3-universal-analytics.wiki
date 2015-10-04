@@ -4,3 +4,13 @@ Getting started with Google Universal Analytics
 
 
 TODO
+
+
+Tracking is not Spying
+----------------------
+
+We can not enforce but we heavily advise you to follow Google Analytics Policy  
+see [Measurement Protocol / SDK / User ID Policy](https://developers.google.com/analytics/devguides/collection/protocol/policy)
+
+most importantly
+> You will not upload any data that allows Google to personally identify an individual (such as certain names, Social Security Numbers, email addresses, or any similar data), or data that permanently identifies a particular device (such as a unique device identifier if such an identifier cannot be reset), even in hashed form.
