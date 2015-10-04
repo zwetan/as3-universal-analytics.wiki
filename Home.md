@@ -86,7 +86,14 @@ If you like this analytic library and want to show your appreciation
 please star this Github project, and mucho thanks for that.
 
 
-don't be an a\*\*hole
+Don't be an a\*\*hole
 ---------------------
 
-test
+If you reuse this library in source or binary form for one of your product(s)
+wether open source or commercial the least you can do
+is provide due credits and links to this project.
+
+If you really want to piss me off do something like that:  
+[Google Analytics and Adobe Flash Integration from Sprout](http://www.webanalyticsworld.net/2008/11/google-analytics-and-adobe-flash.html)  
+> Today at Adobe MAX 2008, Sprout (http://www.sproutinc.com/), the premier platform for developing and managing creative engagement marketing campaigns, announced it has integrated Google Analytics™ Tracking for Adobe® Flash® technology into its solution built with the open source Flex framework. The integration of Google Analytics Tracking for Adobe Flash with the Sprout Platform will allow all Sprout Mixer customers that publish rich media content to have access to one of the most robust analytics solutions in the marketplace. They will now be able to track the length of time the consumer interacted with the content, what actions were taken within the application, and detailed anonymous user demographic data.
+
