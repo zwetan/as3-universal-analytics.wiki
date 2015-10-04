@@ -93,7 +93,19 @@ If you reuse this library in source or binary form for one of your product(s)
 wether open source or commercial the least you can do
 is provide due credits and links to this project.
 
-If you really want to piss me off do something like that:  
+If you really want to piss me off, do something like that:  
 [Google Analytics and Adobe Flash Integration from Sprout](http://www.webanalyticsworld.net/2008/11/google-analytics-and-adobe-flash.html)  
 > Today at Adobe MAX 2008, Sprout (http://www.sproutinc.com/), the premier platform for developing and managing creative engagement marketing campaigns, announced it has integrated Google Analytics™ Tracking for Adobe® Flash® technology into its solution built with the open source Flex framework. The integration of Google Analytics Tracking for Adobe Flash with the Sprout Platform will allow all Sprout Mixer customers that publish rich media content to have access to one of the most robust analytics solutions in the marketplace. They will now be able to track the length of time the consumer interacted with the content, what actions were taken within the application, and detailed anonymous user demographic data.
 
+Not a single reference nor mention to the open source project gaforflash,
+the news is presented "as if" they developed the solution themselves,
+extremely infuriating ...
+
+I mean, really? here the context: to develop gaforflash on time to be released
+for Adobe MAX 2008, I have worked night and day, then toward the end to be working full time
+on it I even quit my current job, no problem: my choices and I don;t regret it a bit.
+
+but then, few weeks after you released an op[en source project, that everyone is happy using it
+you got this guy [Carnet Williams](https://www.linkedin.com/in/carnet) from Sprout Inc.
+and present it as
+> "Our technology platform [...] I am thrilled that we will be able to provide our partners with comprehensive reporting data that combines enhanced event tracking with existing page tracking" 
