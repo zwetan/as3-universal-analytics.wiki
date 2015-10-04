@@ -89,9 +89,12 @@ to reveal informations, insights, trends, behaviours, etc.
 
 For example, you may decide to automate the tracking of all your app events like
 the `Event.ENTER_FRAME` ... here what gonna happen if you do something
-stupid like that: you will burn trough your quotas in no-time, then as per Google policy
-you will be contacted to use the paid premium options, don't react and you will have your account
-simply disconnected and you will deserve it.
+reckless like that:
+- you will burn trough your quotas in no-time
+- then as per Google policy you will be contacted to use the paid premium options
+- and if you don't react and you will have your account simply disconnected
+
+Think about what you want to track and why.
 
 Let's say we have a game, would it not be smarter to track:
 - when a player starts a level
@@ -101,7 +104,10 @@ Let's say we have a game, would it not be smarter to track:
 - unusual crashes
 - etc.
 
-see: [Replica Island - Tuning With Metrics Redux](http://replicaisland.blogspot.fr/2010/01/tuning-with-metrics-redux.html)  
+Instead of tracking every single click the player made in the game ?
+
+see those very good examples  
+[Replica Island - Tuning With Metrics Redux](http://replicaisland.blogspot.fr/2010/01/tuning-with-metrics-redux.html)  
 [Replica Island - Player Metrics Analysis](http://replicaisland.net/index.php?view=en/player_metrics.php)
 
 Be smart, check [Google Analytics Collection Limits and Quotas](https://developers.google.com/analytics/devguides/collection/protocol/v1/limits-quotas)  
