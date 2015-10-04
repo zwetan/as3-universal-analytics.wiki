@@ -9,7 +9,7 @@ You need a [Google Analytics account](www.google.com/analytics/) to be able to u
 Inside this account you will be able to create properties,
 and for each properties you will obtain a **Tracking ID**.
 
-You can not test / debug / use the Measurement Protocol without suck Tracking ID.
+You can not test / debug / use the Measurement Protocol without such Tracking ID.
 
 The Tracking ID (also known as Web Property ID) use the following format: `UA-XXXX-Y`.
 
