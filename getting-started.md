@@ -33,7 +33,7 @@ For Redtamarin programs you can chose
   to actions made on the behalf of the user server-side
 - or a **Mobile app** Property  
   if you want to track a command-line application  
-  that interacts with the user.
+  that interacts with the user
 
 Technically you can send all Hit types ('pageview', 'screenview', 'event', 'transaction', 'item', 'social', 'exception', 'timing') to both the Web and Mobile app properties,
 but the reports view will be slightly different.
