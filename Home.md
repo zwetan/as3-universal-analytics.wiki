@@ -79,10 +79,14 @@ If you still encounter problems, and/or things do not work
 please do not send me direct email or direct twitter/google+/facebook messages  
 [Create a new issue](https://github.com/zwetan/as3-universal-analytics/issues/new) instead.
 
-
 Misc.
 -----
 
 If you like this analytic library and want to show your appreciation  
 please star this Github project, and mucho thanks for that.
 
+
+don't be an a\*\*hole
+---------------------
+
+test
