@@ -188,3 +188,87 @@ Error: hit not sent
 	at shell::Runtime$/eval()
 	at global$init()
 ```
+
+Debug Setup
+-----------
+
+You can also use a debug hit sender that will send the data to the Measurement Protocol Validation Servers.
+
+**test_analytics1d**  
+```as3
+#!/usr/bin/as3shebang -- 
+
+import shell.*;
+
+// this is to dynamically load the precompiled library
+var uanalytics:* = Domain.currentDomain.load( "uanalytics.abc" );
+trace( uanalytics + " loaded" ); //you should see "uanalytics/0.8 loaded"
+
+//now you can import uanalytics related classes
+import libraries.uanalytics.tracker.*;
+import libraries.uanalytics.tracking.*;
+
+//replace with a valid Tracking ID
+var trackingID:String = "UA-12345-67"; //we use Web Property
+
+// we create a configuration for the tracking
+var config = new Configuration();
+	config.forcePOST = true;
+	config.enableErrorChecking = true;
+
+/* ATTENTION:
+   We HAVE TO use another sender that supports HTTPS
+   as the validation servers can be accessed only with https://
+*/
+	config.senderType = "libraries.uanalytics.tracker.senders.CurlHitSender";
+
+// if you want to see results on the standard output
+var verbose:Boolean = true;
+
+// if you want to use the validation servers
+var debug:Boolean = true;
+
+// we pass the config to the tracker
+// and also the additional args verbose and debug
+var tracker = new CliTracker( trackingID, config, verbose, debug ); //hey no type like JS
+trace( "trackingId = " + tracker.trackingId );
+trace( "  clientId = " + tracker.clientId );
+trace( "    config = " + tracker.config );
+
+// let's send a pageview
+var sent:Boolean = tracker.pageview( "/hello/world/4", "Hello World 4" );
+trace( "sent = " + sent );
+```
+
+run it   
+`$ ./test_analytics1d`
+
+output should be  
+```bash
+uanalytics 0.8.0 loaded
+trackingId = UA-12345-67
+  clientId = 5e8a9e20-28c6-4de2-8d62-545ec9b94f2c
+    config = [object Configuration]
+command-line:
+--------
+curl -s -X POST -d 'v=1&_v=as3uanalytics1&cid=5e8a9e20-28c6-4de2-8d62-545ec9b94f2c&dh=alpha.local&dp=%2Fhello%2Fworld%2F4&ds=commandline&dt=Hello%20World%204&t=pageview&tid=UA-12345-67' 'https://www.google-analytics.com/debug/collect'
+--------
+
+response:
+--------
+{
+  "hitParsingResult": [ {
+    "valid": true,
+    "parserMessage": [ ],
+    "hit": "/debug/collect?v=1\u0026_v=as3uanalytics1\u0026cid=5e8a9e20-28c6-4de2-8d62-545ec9b94f2c\u0026dh=alpha.local\u0026dp=/hello/world/4\u0026ds=commandline\u0026dt=Hello World 4\u0026t=pageview\u0026tid=UA-12345-67"
+  } ],
+  "parserMessage": [ {
+    "messageType": "INFO",
+    "description": "Found 1 hit in the request."
+  } ]
+}
+
+--------
+
+sent = true
+```
