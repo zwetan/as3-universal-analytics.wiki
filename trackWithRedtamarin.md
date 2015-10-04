@@ -26,6 +26,8 @@ Basic Setup
 -----------
 
 Let's test with a shell script, if you need to be quickly setup use [as3shebang](https://github.com/Corsaair/as3shebang).
+
+**test_analytics1**  
 ```as3
 #!/usr/bin/as3shebang -- 
 
@@ -60,5 +62,55 @@ You should see the following output:
 uanalytics 0.8.0 loaded
 trackingId = UA-12345-67
   clientId = 5e8a9e20-28c6-4de2-8d62-545ec9b94f2c
+sent = true
+```
+
+Configuration Setup
+-------------------
+
+Let's see how we can configure the tracker.
+
+**test_analytics1**  
+```as3
+#!/usr/bin/as3shebang -- 
+
+import shell.*;
+
+// this is to dynamically load the precompiled library
+var uanalytics:* = Domain.currentDomain.load( "uanalytics.abc" );
+trace( uanalytics + " loaded" ); //you should see "uanalytics/0.8 loaded"
+
+//now you can import uanalytics related classes
+import libraries.uanalytics.tracker.*;
+import libraries.uanalytics.tracking.*;
+
+//replace with a valid Tracking ID
+var trackingID:String = "UA-12345-67"; //we use Web Property
+
+// we create a configuration for the tracking
+var config = new Configuration();
+    config.forcePOST = true;
+    config.enableErrorChecking = true;
+
+// we pass the config to the tracker
+var tracker = new CliTracker( trackingID, config ); //hey no type like JS
+trace( "trackingId = " + tracker.trackingId );
+trace( "  clientId = " + tracker.clientId );
+trace( "    config = " + tracker.config );
+
+// let's send a pageview
+var sent:Boolean = tracker.pageview( "/hello/world/2", "Hello World 2" );
+trace( "sent = " + sent );
+```
+
+run it   
+`$ ./test_analytics1c`
+
+output should be  
+```bash
+uanalytics 0.8.0 loaded
+trackingId = UA-12345-67
+  clientId = 5e8a9e20-28c6-4de2-8d62-545ec9b94f2c
+    config = [object Configuration]
 sent = true
 ```
