@@ -25,10 +25,8 @@ The blurry line between Google Analytics properties.
 [Tracking with Flash Player plugin](trackWithFlash)  
 For when you want to track from a SWF file.
 
-
 [Tracking with AIR](trackWithAIR)  
 For when you want to track from an AIR application.
-
 
 [Tracking with Redtamarin](trackWithRedtamarin)  
 For when you want to track from the command line.
