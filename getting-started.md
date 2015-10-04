@@ -92,7 +92,8 @@ the `Event.ENTER_FRAME` ... here what gonna happen if you do something
 reckless like that:
 - you will burn trough your quotas in no-time
 - then as per Google policy you will be contacted to use the paid premium options
-- and if you don't react and you will have your account simply disconnected
+- and if you don't react you will have your account simply disconnected
+- no more free tracking for you
 
 Think about what you want to track and why.
 
@@ -106,7 +107,7 @@ Let's say we have a game, would it not be smarter to track:
 
 Instead of tracking every single click the player made in the game ?
 
-see those very good examples  
+See those very good examples:  
 [Replica Island - Tuning With Metrics Redux](http://replicaisland.blogspot.fr/2010/01/tuning-with-metrics-redux.html)  
 [Replica Island - Player Metrics Analysis](http://replicaisland.net/index.php?view=en/player_metrics.php)
 
@@ -132,7 +133,7 @@ that means all hits are send, but then if your sites or apps
 reach millions of users you might consider sampling down
 your data to maybe 40% more or less.
 
-By sampling the hits for your site or app, you will get reliable report
+By sampling the hits for your site or app, you will still get reliable report
 results while staying within the hit limits for your account.
 
 see: [How sampling works](https://support.google.com/analytics/answer/2637192?hl=en)
