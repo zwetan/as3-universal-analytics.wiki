@@ -102,10 +102,11 @@ the news is presented "as if" they developed the solution themselves,
 extremely infuriating ...
 
 I mean, really? here the context: to develop gaforflash on time to be released
-for Adobe MAX 2008, I have worked night and day, then toward the end to be working full time
-on it I even quit my current job, no problem: my choices and I don;t regret it a bit.
+for Adobe MAX 2008, I have worked night and day on it (I'm not even saying the half of it).
 
-but then, few weeks after you released an op[en source project, that everyone is happy using it
+And then, few weeks after you released an open source project, that everyone is happy using it
 you got this guy [Carnet Williams](https://www.linkedin.com/in/carnet) from Sprout Inc.
-and present it as
+who present it as
 > "Our technology platform [...] I am thrilled that we will be able to provide our partners with comprehensive reporting data that combines enhanced event tracking with existing page tracking" 
+
+This is what I call being a f**king a**hole, don't do that.
