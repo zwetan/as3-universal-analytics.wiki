@@ -109,4 +109,4 @@ you got this guy [Carnet Williams](https://www.linkedin.com/in/carnet) from Spro
 who present it as
 > "Our technology platform [...] I am thrilled that we will be able to provide our partners with comprehensive reporting data that combines enhanced event tracking with existing page tracking" 
 
-This is what I call being a f**king a**hole, don't do that.
+This is what I call being a f\*\*king a\*\*hole, don't do that.
