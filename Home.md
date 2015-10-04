@@ -102,7 +102,7 @@ the news is presented "as if" they developed the solution themselves,
 extremely infuriating ...
 
 I mean, really? here the context: to develop gaforflash on time to be released
-for Adobe MAX 2008, I have worked night and day on it (I'm not even saying the half of it).
+for Adobe MAX 2008, I have worked night and day on it (I'm not even saying the half of it, here the [full story](https://plus.google.com/u/0/117271975527324598054/posts/QFKV12jK4uS)).
 
 And then, few weeks after you released an open source project, that everyone is happy using it
 you got this guy [Carnet Williams](https://www.linkedin.com/in/carnet) from Sprout Inc.
