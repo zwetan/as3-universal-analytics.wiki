@@ -272,3 +272,25 @@ response:
 
 sent = true
 ```
+
+Advanced Setup
+--------------
+
+As you can see from the trace and debug, our hit request is valid but we don't track much.
+
+In your reports you will be able to see the **Operating System** because we fake a good user-agent by default on the command-line, but you will not see informations about the **User Language** for example.
+
+Let's add more tracking.
+
+**test_analytics1a**  
+```as3
+
+```
+
+run it   
+`$ ./test_analytics1a`
+
+output should be  
+```bash
+
+```
