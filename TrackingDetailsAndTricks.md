@@ -274,6 +274,51 @@ public class MyScreen extends Sprite
 Custom Dimensions and Metrics
 -----------------------------
 
+Read the [Custom dimensions & metrics](https://support.google.com/analytics/answer/2709828?hl=en) documentation.
+
+[Create and edit custom dimensions and metrics](https://support.google.com/analytics/answer/2709829?vid=1-635796050697021412-2206130914) first
+in the Google Analytics backend.
+
+There are limits
+- 20 indices for custom dimensions (200 for Premium account)
+- 20 indices for custom metrics (200 for Premium account)
+- you can create them but not delete them, only disable them
+- you should avoid reusing a custom dimension/metric for another one
+
+A bit confusing right?  
+Let's see how a custom metric works
+- you define it in the backend with the name "Memory"
+  in "Admin" then "Custom Definitions"
+- the index will be `1`
+- the type will be `Integer`  
+  other choices are: `Currency (decimal)`, `Time`
+- you can also define optional minimum and maximum values
+- the scope will be `Hit`  
+  other choices are: `Product`
+- be sure the variable is **Active**
+
+Then  you define it in your source code:
+```as3
+var priv_mem:Number = System.privateMemory; // bytes
+var memory:uint = priv_mem / 1024 / 1024; // MB
+tracker.set( Tracker.CUSTOM_METRIC(1), memory );
+```
+
+And you track it.
+
+Then in a custom reports you will be able to find a "Memory" custom metric
+showing you the amount of memory (in MegaBytes) used by the application.
+
+See [Create and manage Custom Reports](https://support.google.com/analytics/answer/1151300?vid=1-635797702503354641-2206130914&rd=1) then [include non-standard data in your reports](https://support.google.com/analytics/answer/2709828?hl=en&ref_topic=2709827&vid=1-635797702503354641-2206130914).
+
+Our follow a tutorial like [How to Access Custom Dimensions in Google Analytics](http://www.lunametrics.com/blog/2013/09/10/access-custom-dimensions-google-analytics/) which explains it with coffee bean and coffee drinkers.
+
+So that's the trick, you can select a custom dimension in the default reports
+but you will need to create a custom report to see custom metrics, and in both case
+you need to define those custom definitions on the backend before being able to collect them or see them in any reports.
+
+
+
 E-commerce
 ----------
 
