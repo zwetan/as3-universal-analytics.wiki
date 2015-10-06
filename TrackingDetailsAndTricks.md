@@ -106,8 +106,57 @@ Not supported yet.
 Pages
 -----
 
+**Modifying page URLs**  
+In some specific cases you would want to rewrite URLs containing identifying informations,
+for example `/user/USER_ID/account` would become `/user/account`.
+
+**Tracking virtual pageviews**  
+From inside an online SWF file or an AIR application when you track pageviews
+you are basically tracking virtual pages.
+
+This is very similar to [Single Page Application Tracking](https://developers.google.com/analytics/devguides/collection/analyticsjs/single-page-applications)
+when an HTML page load content dynamically via AJAX.
+
+
 Screens
 -------
+
+**Automatic Screen Measurement**  
+Depending on hwo you're managing the navigation of your application
+you could automate the tracking of screens.
+
+For example, you could take the convention that a screen is "visited"
+when a `DisplayObject` is added to the Stage:
+```as3
+public class MyScreen extends Sprite
+{
+    public function MyScreen()
+    {
+        super();
+
+        name = "My Screen Name";
+
+        if( stage )
+        {
+            onAddedToStage();
+        }
+        else
+        {
+            addEventListener( Event.ADDED_TO_STAGE, onAddedToStage );
+        }
+    }
+
+    //...
+    private function onAddedToStage( event:Event = null ):void
+    {
+        removeEventListener( Event.ADDED_TO_STAGE, onAddedToStage );
+        tracker.screenview( this.name );
+    }
+}
+```
+
+
+
 
 Events
 ------
