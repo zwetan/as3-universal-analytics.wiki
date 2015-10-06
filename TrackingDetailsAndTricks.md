@@ -106,6 +106,24 @@ Not supported yet.
 Pages
 -----
 
+Tracking pages is sending a "pageview" hit request:
+```as3
+tracker.pageview( "/hello/world", "Hello World" );
+```
+
+You can use UTF-8 in both the page path and title:
+```as3
+tracker.pageview( "/hello/€", "Hello €" );
+```
+
+Our trackers automatically add a domain name when sending a "pageview"
+checkout the utilities: `getHostname()`, `getCLIHostname()`.
+
+You can override the hostname this way:
+```as3
+tracker.set( Tracker.DOCUMENT_HOSTNAME, "www.as3lang.org" );
+```
+
 **Modifying page URLs**  
 In some specific cases you would want to rewrite URLs containing identifying informations,
 for example `/user/USER_ID/account` would become `/user/account`.
@@ -178,6 +196,79 @@ Timing
 
 Exceptions
 ----------
+
+**Caught Exceptions**  
+Caught exceptions are errors in your app for which you've defined
+exception handling code, such as the occasional timeout of a network connection
+during a request for data.
+
+Measure a caught exception by setting the exception field values on the
+tracker and sending the hit, as in this example:
+```as3
+try
+{
+    //an error is thrown here
+}
+catch( e:Error )
+{
+    tracker.exception( e.name + ":" + e.errorID, false );
+}
+```
+
+**Warning**
+> Never send the exception message (`e.message`) to Google Analytics
+as it may contain personally identifiable information.
+
+**Uncaught Exception Measurement**  
+Uncaught exceptions represent instances where your app encountered unexpected
+conditions at runtime and are often fatal, causing the app to crash.
+
+Uncaught exceptions can be sent to Google Analytics automatically
+by setting a listener to the `UncaughtErrorEvent.UNCAUGHT_ERROR` event.
+```as3
+public class MyScreen extends Sprite
+{
+    public function MyScreen()
+    {
+        super();
+
+        loaderInfo.uncaughtErrorEvents.addEventListener( UncaughtErrorEvent.UNCAUGHT_ERROR, onGlobalErrors );
+
+        if( stage )
+        {
+            onAddedToStage();
+        }
+        else
+        {
+            addEventListener( Event.ADDED_TO_STAGE, onAddedToStage );
+        }
+    }
+
+    //...
+    
+    private function onGlobalErrors( event:UncaughtErrorEvent ):void
+    {
+        if (event.error is Error)
+        {
+            var error:Error = event.error as Error;
+            // do something with the error
+            tracker.exception( error.name + ":" + error.errorID );
+        }
+        else if (event.error is ErrorEvent)
+        {
+            var errorEvent:ErrorEvent = event.error as ErrorEvent;
+            // do something with the error
+            tracker.exception( "Error:" + errorEvent.errorID );
+        }
+        else
+        {
+            // a non-Error, non-ErrorEvent type was thrown and uncaught
+            tracker.exception( "unknown error occured" );
+        }
+        
+    }
+}
+```
 
 
 Custom Dimensions and Metrics
