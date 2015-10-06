@@ -304,7 +304,10 @@ var memory:uint = priv_mem / 1024 / 1024; // MB
 tracker.set( Tracker.CUSTOM_METRIC(1), memory );
 ```
 
-And you track it.
+Which basically means "metric1" or "cm1" will be tracked as "Memory"
+and need to contain an integer value.
+
+After all that you track it.
 
 Then in a custom reports you will be able to find a "Memory" custom metric
 showing you the amount of memory (in MegaBytes) used by the application.
