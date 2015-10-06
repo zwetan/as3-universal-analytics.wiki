@@ -56,8 +56,8 @@ tracker.add( appinfo.toDictionary() );
 
 
 **Throttling**  
-Our library as3-universal-analytics may throttle events,
-as well as other hits, if a large number of send calls are made in a short period of time.
+Our library may throttle events, as well as other hits,
+if a large number of send calls are made in a short period of time.
 
 By default our trackers use a `RateLimiter`
 - **Online SWF files** (equivalent to *analytics.js*)  
