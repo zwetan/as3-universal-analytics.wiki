@@ -28,10 +28,26 @@ results while staying within the hit limits for your account.
 see: [How sampling works](https://support.google.com/analytics/answer/2637192?hl=en)
 
 
-
-
 Session Management
 ------------------
+
+By default, Google Analytics will group hits that are received within 30 minutes
+of one another into the same session. This period is configurable at the property level.
+
+see: [Learn how to configure this session timeout period](https://support.google.com/analytics/answer/2795871?hl=en)
+
+**Manual Session Management**  
+You can manually start a new session when sending a hit to Google Analytics.
+
+The following example shows how to start a new session when sending a screen view:
+```as3
+tracker.setOneTime( Tracker.SESSION_CONTROL, SessionControl.START );
+tracker.screenview( "Home Screen" );
+```
+
+**Automatic Session Management**  
+Not supported yet.
+
 
 Pages
 -----
