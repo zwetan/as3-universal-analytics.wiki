@@ -1,7 +1,7 @@
 Tracking Details and Tricks
 ===========================
 
-**throttling**  
+**Throttling**  
 Our library as3-universal-analytics may throttle events,
 as well as other hits, if a large number of send calls are made in a short period of time.
 By default our trackers use a `RateLimiter`
@@ -15,7 +15,7 @@ By default our trackers use a `RateLimiter`
   the `CliTracker` starts with 100 hits  
   that are replenished at a rate of 10 hits per second.
 
-**sample**  
+**Sampling**  
 By default our trackers use a **sample rate** of 100%,
 that means all hits are send, but then if your sites or apps
 reach millions of users you might consider sampling down
