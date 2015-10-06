@@ -1,7 +1,33 @@
 Tracking Details and Tricks
 ===========================
 
-TODO
+**throttling**  
+Our library as3-universal-analytics may throttle events,
+as well as other hits, if a large number of send calls are made in a short period of time.
+By default our trackers use a `RateLimiter`
+- **Online SWF files** (equivalent to *analytics.js*)  
+  the `WebTracker` starts with 20 hits  
+  that are replenished at a rate of 2 hits per second.
+- **AIR applications** (equivalent to *Android SDK*/*iOS SDK*)  
+  the `AppTracker` starts with 60 hits  
+  that are replenished at a rate of 1 hit every 2 seconds.
+- **RedTamarin** (command-line and server-side)  
+  the `CliTracker` starts with 100 hits  
+  that are replenished at a rate of 10 hits per second.
+
+**sample**  
+By default our trackers use a **sample rate** of 100%,
+that means all hits are send, but then if your sites or apps
+reach millions of users you might consider sampling down
+your data to maybe 40% more or less.
+
+By sampling the hits for your site or app, you will still get reliable report
+results while staying within the hit limits for your account.
+
+see: [How sampling works](https://support.google.com/analytics/answer/2637192?hl=en)
+
+
+
 
 Session Management
 ------------------
