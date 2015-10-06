@@ -122,7 +122,7 @@ Screens
 -------
 
 **Automatic Screen Measurement**  
-Depending on hwo you're managing the navigation of your application
+Depending on how you're managing the navigation of your application
 you could automate the tracking of screens.
 
 For example, you could take the convention that a screen is "visited"
@@ -156,10 +156,22 @@ public class MyScreen extends Sprite
 ```
 
 
-
-
 Events
 ------
+
+Use Events to collect data about interactions with your content.  
+See: [About Events](https://support.google.com/analytics/answer/1033068#NonInteractionEvents)
+
+
+**Non-interaction events**  
+In some cases you might want to send an event as a [non-interaction event](https://support.google.com/analytics/answer/1033068#NonInteractionEvents).
+
+For example to indicate that a video autoplay
+(eg. without the user actually clicking the "play" button).
+```as3
+tracker.setOneTime( Tracker.NON_INTERACTION, "1" );
+tracker.event( "Videos", "play", "Mr. Robot: Official Trailer" );
+```
 
 Timing
 ------
