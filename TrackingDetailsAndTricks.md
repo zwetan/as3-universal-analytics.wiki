@@ -1,6 +1,52 @@
 Tracking Details and Tricks
 ===========================
 
+**Manually Add Parameters to a Tracker**  
+`set( field:String, value:String )`  
+allow you to add a permanent parameter for all following hit requests.
+
+For example add the application name:
+```as3
+tracker.set( Tracker.APP_NAME, "My Game" );
+tracker.screenview( "High Scores" );
+```
+
+`setOneTime( field:String, value:String )`  
+allow you to add a "one shot" parameter for the next hit request.
+
+For example change temporarily the data source
+```as3
+tracker.setOneTime( Tracker.DATA_SOURCE, "advertising" );
+tracker.screenview( "Game Over" );
+```
+
+`add( values:Dictionary )`  
+works like the `set()` method but allow you to add parameters in batch
+from a `Dictionnary` of field/value pairs.
+
+For example define the application datas:
+```as3
+var gameinfo:Dictionnary = new Dictionnary();
+    gameinfo[ Tracker.APP_NAME ] = "My Game";
+    gameinfo[ Tracker.APP_ID ] = "com.something.mygame";
+    gameinfo[ Tracker.APP_VERSION ] = "1.0.0";
+    gameinfo[ Tracker.APP_INSTALLER_ID ] = "Amazon App Store";
+
+tracker.add( gameinfo );
+tracker.screenview( "Intro" );
+```
+
+**Automatically Add Parameters to a Tracker**  
+You can use functions and/or classes helpers like:  
+`ApplicationInfo`, `SystemInfo`, `TimingInfo`, etc.  
+`generateFlashSystemInfo()`, `generateAIRSystemInfo()`, `generateCLISystemInfo()`, etc.
+
+For example you would want to always add the System info:
+```as3
+var sysinfo:SystemInfo = generateFlashSystemInfo();
+tracker.add( sysinfo.toDictionary() );
+```
+
 **Throttling**  
 Our library as3-universal-analytics may throttle events,
 as well as other hits, if a large number of send calls are made in a short period of time.
