@@ -194,6 +194,43 @@ tracker.event( "Videos", "play", "Mr. Robot: Official Trailer" );
 Timing
 ------
 
+Studies have shown that reducing page load time improves the overall user experience of a site.
+
+Google Analytics has a number of powerful reports that automatically measure and report on page load times. However, it is also possible to track custom timing information to measure performance specific to your site.
+
+User timings allow developers to measure periods of time using the uanalytics ActionScript 3.0 library.  
+This is particularly useful for developers to measure the latency, or time spent, making `Loader` / `URLLoader`, `Socket`, etc. requests and loading web resources.
+
+**Measuring time**  
+When sending user timing data, you specify the amount of milliseconds spent in the timingValue parameter. It’s up to you to write code to capture this period of time.
+
+The easiest way to do this is to create a timestamp at the beginning of a period of time and create another timestamp at the end of the period. Then you can take the difference between both timestamps to get time spent.
+
+Here a very basic example:
+```as3
+private var timeStart:uint;
+private var timeEnd:uint;
+
+public function loadImage():void
+{
+    var loader:Loader = new Loader();
+        loader.contentLoaderInfo.addEventListener( Event.COMPLETE, onComplete );
+
+    timeStart = getTimer();
+    loader.load( "BigBuckBunny.png" );
+    //...
+}
+
+private function onComplete( event:Event ):void
+{
+    timeEnd = getTimer();
+    var diff:uint = timeEnd - timeStart;
+    tracker.timing( "loading", "image", diff, "BigBuckBunny.png" );
+    //...
+}
+```
+
+
 Exceptions
 ----------
 
@@ -324,6 +361,27 @@ you need to define those custom definitions on the backend before being able to 
 
 E-commerce
 ----------
+
+Ecommerce tracking allows you to measure the number of transactions and revenue that your website generates.
+
+On a typical ecommerce site, once a user clicks the "purchase" button in the browser, the user's purchase information is sent to the web server, which carries out the transaction. If successful, the server redirects the user to a "Thank You" or receipt page with transaction details and a receipt of the purchase. You can use the uanalytics library to send the ecommerce data from the "Thank You" page to Google Analytics.
+
+There are two types of ecommerce data you can send using uanalytics: transaction and item data.
+
+**Note:**  
+> While most implementations will send both transaction and item data,
+you can send transactions without items, and items without transactions.
+
+Our trackers can send only items without transactions or transactions without items
+
+> If you send an item hit without a transaction, a transaction hit with only the ID will be sent automatically.
+
+This will not be done for you, you will have to handle this logic yourself.
+
+Simply put, you have all the tools to do the E-commerce tracking but the uanalytics library does not provide an "ecommerce" module that handle the logic of a "store" for you.
+
+
+
 
 **Note:**  
 Our trackers can track E-Commerce Transaction and Item but it seems
