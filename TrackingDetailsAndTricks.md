@@ -287,7 +287,7 @@ There are limits
 
 A bit confusing right?  
 Let's see how a custom metric works
-- you define it in the backend with the name "Memory"
+- you define it in the backend with the name "Memory"  
   in "Admin" then "Custom Definitions"
 - the index will be `1`
 - the type will be `Integer`  
