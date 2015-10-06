@@ -47,6 +47,14 @@ var sysinfo:SystemInfo = generateFlashSystemInfo();
 tracker.add( sysinfo.toDictionary() );
 ```
 
+Or for example you would want to dynamically generate the application info
+from the AIR application descriptor:
+```as3
+var appinfo:ApplicationInfo = generateAIRAppInfo();
+tracker.add( appinfo.toDictionary() );
+```
+
+
 **Throttling**  
 Our library as3-universal-analytics may throttle events,
 as well as other hits, if a large number of send calls are made in a short period of time.
