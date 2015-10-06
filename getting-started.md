@@ -55,25 +55,14 @@ For when you want to track from an AIR application.
 [Tracking with Redtamarin](trackWithRedtamarin)  
 For when you want to track from the command line.
 
-Now that you know the basic, it's about what you want to track:
-- pages ?
-- screens ?
-- events ?
-- errors ?
-- timing ?
+Now that you know the basic, it's about what you want to track:  
+pages ? screens ? events ? errors ? timing ?
+
+[Tracking Configuration](TrackingConfiguration)  
+[Tracking Details and Tricks](TrackingDetailsAndTricks)
 
 We will try to put specialised documentations but you can simply
 follow any good documentation, for example [Google Analytics Help](https://support.google.com/analytics).
-
-**Note:**  
-Our trackers can track E-Commerce Transaction and Item but it seems
-those will be deprecated in favour of Enhanced E-Commerce which uses
-more complex parameters that we don't support yet.
-
-In fact, `analytics.js` need to load an additional `ecommerce.js`,
-see [Ecommerce Tracking](https://developers.google.com/analytics/devguides/collection/analyticsjs/ecommerce).
-
-We may not support that at all as our focus is on the Measurement Protocol.
 
 
 Limits and Quotas
@@ -158,6 +147,10 @@ Useful Links
 [Google Analytics Developers](https://developers.google.com/analytics/)
 
 [Google Analytics Help](https://support.google.com/analytics)
+
+[Analytics for Web (analytics.js)](https://developers.google.com/analytics/devguides/collection/analyticsjs/)
+
+[Analytics for Android](https://developers.google.com/analytics/devguides/collection/android/v4/)
 
 [Stack Overflow: google-analytics](http://stackoverflow.com/questions/tagged/google-analytics)
 
