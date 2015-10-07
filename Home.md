@@ -46,9 +46,9 @@ Minimum Requirement
 This library require **Flash Player 11.0**  and/or **AIR 3.0**  
 (both released on 04/10/2011).
 
-This library can also work on the command line and server side  
+This library can also work on the command-line and server-side  
 with [RedTamarin](https://github.com/Corsaair/redtamarin) and/or [as3shebang](https://github.com/Corsaair/as3shebang)  
-(both released on 25/10/2014).
+(both released around 25/10/2014).
 
 It is possible to backport the library for earlier versions (FP 10.0 and AIR 2.0),  
 you will need to provide your own implementation of  
@@ -68,7 +68,9 @@ you can use the library [gaforflash](https://code.google.com/p/gaforflash/), whi
 Non Goals
 ---------
 
-There is no plan to support a JavaScript Bridge with `analytics.js`.
+There is no plan to reduce the Minimum Requirement.
+
+There is no plan to support a full JavaScript Bridge with `analytics.js`.
 
 It is out of question to port the library to ActionScript 2.0 (feel free to fork the project).
 
@@ -88,13 +90,18 @@ Misc.
 If you like this analytic library and want to show your appreciation  
 please star this Github project, and mucho thanks for that.
 
+If you mention this library in a blog post or other tutorials please provide
+a clear link to the library eg. https://github.com/zwetan/as3-universal-analytics/ ,
+if possible try to refer to the library as "Google Universal Analytics for ActionScript 3.0"
+and/or "as3-universal-analytics" and/or "uanalytics".
+
 
 Don't be an a\*\*hole
 ---------------------
 
 If you reuse this library in source or binary form for one of your product(s)
 wether open source or commercial the least you can do
-is provide due credits and links to this project.
+is provide due credits and links to this project, and certainly not pretend you developed this library yourself.
 
 If you really want to piss me off, do something like that:  
 [Google Analytics and Adobe Flash Integration from Sprout](http://www.webanalyticsworld.net/2008/11/google-analytics-and-adobe-flash.html)  
@@ -114,7 +121,7 @@ who present it as
 
 This is what I call being a f\*\*king a\*\*hole, don't do that.
 
-That said, you are not forced to do anything, eg. you don't have to mention uanalytics in your Adobe AIR game credits, nobody will enforce that (not me at least).
+That said, you are not forced to do anything, for example you don't have to mention uanalytics in your Adobe AIR game credits, maybe because you have no credits screen or maybe you want to list only the people and not the software, etc., nobody will enforce that (not me at least).
 
 The Source Code is subject to the terms of the [Mozilla Public License](https://www.mozilla.org/en-US/MPL/), v. 2.0 or [MPL2](https://www.mozilla.org/en-US/MPL/2.0/) for short; if you have doubt or questions about this licensing please consult the [MPL 2.0 FAQ](https://www.mozilla.org/en-US/MPL/2.0/FAQ/).
 
