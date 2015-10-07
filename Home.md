@@ -107,9 +107,13 @@ extremely infuriating ...
 I mean, really? here the context: to develop gaforflash on time to be released
 for Adobe MAX 2008, I have worked night and day on it (I'm not even saying the half of it, here the [full story](https://plus.google.com/u/0/117271975527324598054/posts/QFKV12jK4uS)).
 
-And then, few weeks after you released an open source project, that everyone is happy using it
+And then, within weeks after you released an open source project, that everyone is happy with,
 you got this guy [Carnet Williams](https://www.linkedin.com/in/carnet) from Sprout Inc.
 who present it as
 > "Our technology platform [...] I am thrilled that we will be able to provide our partners with comprehensive reporting data that combines enhanced event tracking with existing page tracking" 
 
 This is what I call being a f\*\*king a\*\*hole, don't do that.
+
+That said, you are not forced to do anything, eg. you don't have to mention uanalytics in your Adobe AIR game credits, nobody will enforce that (not me at least).
+
+Also if you need to mention your use of "Google Analytics" you would have to follow the [Google Analytics Developer Branding Guidelines & Policies](https://developers.google.com/analytics/terms/branding-policy).
