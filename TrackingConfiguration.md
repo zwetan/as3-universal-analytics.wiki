@@ -126,4 +126,22 @@ var tracker:WebTracker = new WebTracker( "UA-12345-67", config );
 With that configuration, instead of instantiating the default sender `LoaderHitSender`
 the tracker instantiate `TraceHitSender`.
 
+Here the list of all the senders:
+- **TraceHitSender**  
+  Flash / AIR / Redtamarin
+- **DebugHitSender**  
+  Flash / AIR
+- **LoaderHitSender** (default)  
+  Flash / AIR
+- **URLLoaderHitSender**  
+  Flash / AIR
+- **URLStreamSender**  
+  Flash / AIR
+- **BSDSocketHitSender** (default)  
+  Redtamarin
+- **CurlHitSender**  
+  Redtamarin
+
+Those are made in such a way you can extend them to customise them to your liking,
+or you can also implement the `AnalyticsSender` interface and do whatever you want.
 
