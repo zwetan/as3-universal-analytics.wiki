@@ -12,7 +12,7 @@ Documentation
 
 Each release contains the source code HTML documentation with examples and usages.
 
-[Getting started with Google Universal Analytics](getting-started)  
+[Getting started with Google Universal Analytics](GettingStarted)  
 Some intro here.
 
 [The simplest possible Tracker](SimplestTracker)  
