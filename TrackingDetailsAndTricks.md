@@ -261,6 +261,44 @@ tracker.setOneTime( Tracker.NON_INTERACTION, "1" );
 tracker.event( "Videos", "play", "Mr. Robot: Official Trailer" );
 ```
 
+Social
+------
+
+Social interaction measurement allows you to measure a user's interactions with various social network sharing and recommendation widgets embedded in your content.
+
+While event tracking measures general user-interactions very well, Social Analytics provides a consistent framework for recording social interactions. This in turn provides a consistent set of reports to compare social network interactions across multiple networks.
+
+See [About Social Analytics](https://support.google.com/analytics/answer/1683971?hl=en).
+
+Basic example:
+```as3
+tracker.social( "Facebook", "Like", "Http://as3lang.org" );
+```
+
+See [About Social plugins and interactions](https://support.google.com/analytics/answer/6209874).
+
+If you look into the addons, eg. `libraries.uanalytics.tracker.addons`
+you will find a little example of helper for Twitter.
+
+Here how you would use it:
+```as3
+var tracker:AppTracker = new AppTracker( "UA-12345-67" );
+var twitter:Twitter = new Twitter( tracker );
+
+//...
+// on a Button
+private function onClick( event:MouseEvent ):void
+{
+    var sent:Boolean = twitter.retweet( this.url );
+    trace( "your retweet has been tracked" );
+}
+```
+
+The helper "as is" do only the tracking, a complete solution would need
+to associate a library to access the Twitter API so a click on button "retweet"
+does send a retweet but also track this action in your analytics.
+
+
 Timing
 ------
 
