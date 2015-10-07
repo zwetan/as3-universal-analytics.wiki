@@ -107,4 +107,23 @@ var tracker:WebTracker = new WebTracker( "UA-12345-67", config );
 // etc.
 ```
 
+It is Dynamic
+-------------
+
+The configuration allow to change which `AnalyticsSender` is instantiated by the `AnalyticsTracker`.
+
+With `config.senderType`, which is an empty string by default.
+
+Let's say you would want to see the traces of a `HitSender` instead of actually sending the data
+you would want to use the `TracehitSender`:
+```as3
+var config:Configuration = new Configuration();
+    config.senderType = "libraries.uanalytics.tracker.senders.TraceHitSender";
+
+var tracker:WebTracker = new WebTracker( "UA-12345-67", config );
+```
+
+With that configuration, instead of instantiating the default sender `LoaderHitSender`
+the tracker instantiate `TraceHitSender`.
+
 
