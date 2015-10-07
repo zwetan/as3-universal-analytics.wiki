@@ -21,4 +21,7 @@ than the one used inside Flash and AIR, and also allow to produce command-line p
 In exchange of a slightly more complicated setup, it provide to the developers more options:
 being able to track with Google Analytics on the command-line, on the server-side.
 
-TODO
+Yes it is allowed, in the [Measurement Protocol Overview](https://developers.google.com/analytics/devguides/collection/protocol/v1/?hl=en)
+you can read
+
+> Send data from both the client and server.
