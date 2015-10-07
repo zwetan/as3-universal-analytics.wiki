@@ -116,4 +116,6 @@ This is what I call being a f\*\*king a\*\*hole, don't do that.
 
 That said, you are not forced to do anything, eg. you don't have to mention uanalytics in your Adobe AIR game credits, nobody will enforce that (not me at least).
 
+The Source Code is subject to the terms of the [Mozilla Public License](https://www.mozilla.org/en-US/MPL/), v. 2.0 or [MPL2](https://www.mozilla.org/en-US/MPL/2.0/) for short; if you have doubt or questions about this licensing please consult the [MPL 2.0 FAQ](https://www.mozilla.org/en-US/MPL/2.0/FAQ/).
+
 Also if you need to mention your use of "Google Analytics" you would have to follow the [Google Analytics Developer Branding Guidelines & Policies](https://developers.google.com/analytics/terms/branding-policy).
