@@ -13,14 +13,13 @@ Documentation
 Each release contains the source code HTML documentation with examples and usages.
 
 [Getting started with Google Universal Analytics](GettingStarted)  
-Some intro here.
+An overview of tracking with Google Analytics.
 
-[The simplest possible Tracker](SimplestTracker)  
-A simple implementation with the essentials explained,  
-if you want to understand how the measurement protocol works.
+[Tracking Configuration](TrackingConfiguration)  
+How to configure the analytics trackers.
 
-[Web Property vs App Property](WebVsAppProperty)  
-The blurry line between Google Analytics properties.
+[Tracking Details and Tricks](TrackingDetailsAndTricks)  
+Google Analytics tracking in details, some workaround and some tricks.
 
 [Tracking with Flash Player plugin](trackWithFlash)  
 For when you want to track from a SWF file.
@@ -31,6 +30,12 @@ For when you want to track from an AIR application.
 [Tracking with Redtamarin](trackWithRedtamarin)  
 For when you want to track from the command line.
 
+[The simplest possible Tracker](SimplestTracker)  
+A simple implementation with the essentials explained,  
+if you want to understand how the measurement protocol works.
+
+[Web Property vs App Property](WebVsAppProperty)  
+The blurry line between Google Analytics properties.
 
 TODO
 
