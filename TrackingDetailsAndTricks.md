@@ -1,7 +1,8 @@
 Tracking Details and Tricks
 ===========================
 
-**Manually Add Parameters to a Tracker**  
+### Manually Add Parameters to a Tracker
+
 `set( field:String, value:String )`  
 allow you to add a permanent parameter for all following hit requests.
 
@@ -36,7 +37,7 @@ tracker.add( gameinfo );
 tracker.screenview( "Intro" );
 ```
 
-**Automatically Add Parameters to a Tracker**  
+### Automatically Add Parameters to a Tracker
 You can use functions and/or classes helpers like:  
 `ApplicationInfo`, `SystemInfo`, `TimingInfo`, etc.  
 `generateFlashSystemInfo()`, `generateAIRSystemInfo()`, `generateCLISystemInfo()`, etc.
@@ -55,7 +56,8 @@ tracker.add( appinfo.toDictionary() );
 ```
 
 
-**Throttling**  
+### Throttling
+
 Our library may throttle events, as well as other hits,
 if a large number of send calls are made in a short period of time.
 
@@ -70,7 +72,8 @@ By default our trackers use a `RateLimiter`
   the `CliTracker` starts with 100 hits  
   that are replenished at a rate of 10 hits per second.
 
-**Sampling**  
+### Sampling
+
 By default our trackers use a **sample rate** of 100%,
 that means all hits are send, but then if your sites or apps
 reach millions of users you might consider sampling down
@@ -85,14 +88,13 @@ see: [How sampling works](https://support.google.com/analytics/answer/2637192?hl
 Session Management
 ------------------
 
-### Session Management2
-
 By default, Google Analytics will group hits that are received within 30 minutes
 of one another into the same session. This period is configurable at the property level.
 
 see: [Learn how to configure this session timeout period](https://support.google.com/analytics/answer/2795871?hl=en)
 
-**Manual Session Management**  
+### Manual Session Management
+
 You can manually start a new session when sending a hit to Google Analytics.
 
 The following example shows how to start a new session when sending a screen view:
@@ -101,8 +103,34 @@ tracker.setOneTime( Tracker.SESSION_CONTROL, SessionControl.START );
 tracker.screenview( "Home Screen" );
 ```
 
-**Automatic Session Management**  
+### Automatic Session Management
 Not supported yet.
+
+As a workaround for now you could detect when a user is idle and/or present:
+```as3
+private function onCreationComplete():void
+{
+    var na:NativeApplication = NativeApplication.nativeApplication;
+    na.idleThreshold = 2 * 60; // In seconds -- the default is 5 minutes.
+    na.addEventListener( Event.USER_IDLE, onUserIdle );
+    na.addEventListener( Event.USER_PRESENT, onUserPresent );
+)
+
+private function onUserIdle( event:Event ):void
+{
+    tracker.setOneTime( Tracker.SESSION_CONTROL, SessionControl.END );
+    tracker.event( "activity", "idle" );
+}
+
+private function onUserPresent( event:Event ):void
+{
+    tracker.setOneTime( Tracker.SESSION_CONTROL, SessionControl.START );
+    tracker.event( "activity", "present" );
+}
+```
+
+Other workaround would be to update a timer for every hit request sent,
+and timeout the session when this timer reach 30 minutes.
 
 
 Pages
@@ -126,11 +154,13 @@ You can override the hostname this way:
 tracker.set( Tracker.DOCUMENT_HOSTNAME, "www.as3lang.org" );
 ```
 
-**Modifying page URLs**  
+### Modifying page URLs
+
 In some specific cases you would want to rewrite URLs containing identifying informations,
 for example `/user/USER_ID/account` would become `/user/account`.
 
-**Tracking virtual pageviews**  
+### Tracking virtual pageviews
+
 From inside an online SWF file or an AIR application when you track pageviews
 you are basically tracking virtual pages.
 
@@ -141,7 +171,30 @@ when an HTML page load content dynamically via AJAX.
 Screens
 -------
 
-**Automatic Screen Measurement**  
+Tracking screen is almost like pageview but the difference is that screens do not need a hostname
+but instead an application name.
+
+This alone will not work:
+```as3
+tracker.screenview( "High Scores" );
+```
+
+You will need to either manually define the application name:
+```as3
+tracker.set( Tracker.APP_NAME, "My App" );
+tracker.screenview( "High Scores" );
+```
+
+or automatically define the application info:
+```as3
+var appinfo:ApplicationInfo = generateAIRAppInfo();;
+tracker.add( appinfo.toDictionary() );
+tracker.screenview( "High Scores" );
+```
+
+
+### Automatic Screen Measurement
+
 Depending on how you're managing the navigation of your application
 you could automate the tracking of screens.
 
@@ -182,8 +235,20 @@ Events
 Use Events to collect data about interactions with your content.  
 See: [About Events](https://support.google.com/analytics/answer/1033068#NonInteractionEvents)
 
+Here a basic example:
+```as3
+tracker.event( "Videos", "play", "Big Buck Bunny" );
+```
 
-**Non-interaction events**  
+To make the difference between an event or a page or a screen
+the simple way to put it is
+- a page is **visited**
+- a screen is **viewed**
+- an event is **something is interacted with**  
+  and in general is user initiated
+
+### Non-interaction events
+
 In some cases you might want to send an event as a [non-interaction event](https://support.google.com/analytics/answer/1033068#NonInteractionEvents).
 
 For example to indicate that a video autoplay
@@ -203,12 +268,47 @@ Google Analytics has a number of powerful reports that automatically measure and
 User timings allow developers to measure periods of time using the uanalytics ActionScript 3.0 library.  
 This is particularly useful for developers to measure the latency, or time spent, making `Loader` / `URLLoader`, `Socket`, etc. requests and loading web resources.
 
-**Measuring time**  
+A basic example would be to indicate the time it took to load an image:
+```as3
+// in a Flash/AIR app it took 100ms to load a PNG image
+tracker.timing( "timing", "imageloader", 100, "poster.png" );
+```
+
+Something more advanced would be to track time at different key points of an application
+
+For example client-side you would make an API call
+```as3
+// client-side, it took 20ms to build the request
+tracker.timing( "build", "REST", 20, "GET /api/version" );
+
+// client-side, it took 300ms to send, wait, receive the response
+tracker.timing( "client", "REST", 300, "GET /api/version" );
+```
+
+and server-side you would receive this call and return it
+```as3
+// server-side, it took 10ms to process the request
+tracker.timing( "server", "REST", 100, "GET /api/version" );
+```
+
+That way even if in total you would need 300ms to send, wait and receive the call
+you could then split the total in more detailed results  
+```
+<-- 20 --><-- ??? --><-- 100 -->
+| client  |    wait  | server   |
+
+total - ( client + server ) = wait time
+300   - (     20 +    100 ) = 180ms
+```
+
+
+### Measuring time
+
 When sending user timing data, you specify the amount of milliseconds spent in the timingValue parameter. It’s up to you to write code to capture this period of time.
 
 The easiest way to do this is to create a timestamp at the beginning of a period of time and create another timestamp at the end of the period. Then you can take the difference between both timestamps to get time spent.
 
-Here a very basic example:
+Here a a more detailled example:
 ```as3
 private var timeStart:uint;
 private var timeEnd:uint;
@@ -236,7 +336,14 @@ private function onComplete( event:Event ):void
 Exceptions
 ----------
 
-**Caught Exceptions**  
+Here a basic example:
+```as3
+tracker.exception( "Image not found", false );
+```
+
+
+### Caught Exceptions
+
 Caught exceptions are errors in your app for which you've defined
 exception handling code, such as the occasional timeout of a network connection
 during a request for data.
@@ -258,7 +365,8 @@ catch( e:Error )
 > Never send the exception message (`e.message`) to Google Analytics
 as it may contain personally identifiable information.
 
-**Uncaught Exception Measurement**  
+### Uncaught Exception Measurement
+
 Uncaught exceptions represent instances where your app encountered unexpected
 conditions at runtime and are often fatal, causing the app to crash.
 
@@ -368,7 +476,18 @@ Ecommerce tracking allows you to measure the number of transactions and revenue 
 
 On a typical ecommerce site, once a user clicks the "purchase" button in the browser, the user's purchase information is sent to the web server, which carries out the transaction. If successful, the server redirects the user to a "Thank You" or receipt page with transaction details and a receipt of the purchase. You can use the uanalytics library to send the ecommerce data from the "Thank You" page to Google Analytics.
 
-There are two types of ecommerce data you can send using uanalytics: transaction and item data.
+There are two types of ecommerce data you can send using uanalytics: **transaction** and **item** data.
+
+For example you would send a transaction like this:
+```as3
+tracker.transaction( "1234", "Acme Clothing", 11.99, 5, 1.29, "EUR" );
+```
+
+And for an item you would do that:
+```as3
+tracker.item( "1234", "Fluffy Pink Bunnies", 11.99, 1, "DD23444", "Party Toys" );
+```
+
 
 **Note:**  
 > While most implementations will send both transaction and item data,
@@ -380,14 +499,12 @@ Our trackers can send only items without transactions or transactions without it
 
 This will not be done for you, you will have to handle this logic yourself.
 
-Simply put, you have all the tools to do the E-commerce tracking but the uanalytics library does not provide an "ecommerce" module that handle the logic of a "store" for you.
-
-
+Simply put, you have all the tools to do the ecommerce tracking but the uanalytics library does not provide an "ecommerce" logic (eg. a store/shop with items and a final transaction) for you.
 
 
 **Note:**  
 Our trackers can track E-Commerce Transaction and Item but it seems
-those will be deprecated in favour of Enhanced E-Commerce which uses
+those will be deprecated in favour of **Enhanced E-Commerce** which uses
 more complex parameters that we don't support yet.
 
 In fact, `analytics.js` need to load an additional `ecommerce.js`,
