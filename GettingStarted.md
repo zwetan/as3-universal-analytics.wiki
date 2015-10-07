@@ -2,6 +2,8 @@ Getting started with Google Universal Analytics
 ===============================================
 **for ActionScript 3.0** / **Adobe Flash** / **Adobe AIR** / **RedTamarin**  
 
+An overview of tracking with Google Analytics.
+
 Account
 -------
 You need a [Google Analytics account](www.google.com/analytics/) to be able to use the Measurement Protocol.
