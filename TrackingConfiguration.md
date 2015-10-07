@@ -44,7 +44,8 @@ public class MyTracker extends Tracker
 {
     private var _sender:MySender;
     
-    public function MyTracker( trackingId:String, config:Configuration = null )
+    public function MyTracker( trackingId:String,
+                               config:Configuration = null )
     {
         super();
 
