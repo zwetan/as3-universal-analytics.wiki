@@ -34,7 +34,7 @@ var tracker:WebTracker = new WebTracker( "UA-12345-67" );
 
 You can not overwrite the `config` property (eg. it is read-only)
 ```as3
-tracker.config = new Configuration();
+tracker.config = new Configuration(); // this will fail
 ```
 
 The tracker is responsible to instantiate the sender,  
