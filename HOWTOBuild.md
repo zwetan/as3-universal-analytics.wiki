@@ -1,6 +1,14 @@
 How to Build
 ============
 
+minimum requirements:
+- Java
+- Ant v1.9.1
+- Adobe Flex SDK 4.6
+
+simply run  
+`$ ant`
+
 TODO
 
 
@@ -25,3 +33,5 @@ Yes it is allowed, in the [Measurement Protocol Overview](https://developers.goo
 you can read
 
 > Send data from both the client and server.
+
+It would have been a shame to not make it work ;).
