@@ -1,8 +1,6 @@
 Tracking Details and Tricks
 ===========================
 
-### test
-
 **Manually Add Parameters to a Tracker**  
 `set( field:String, value:String )`  
 allow you to add a permanent parameter for all following hit requests.
@@ -86,6 +84,8 @@ see: [How sampling works](https://support.google.com/analytics/answer/2637192?hl
 
 Session Management
 ------------------
+
+### Session Management2
 
 By default, Google Analytics will group hits that are received within 30 minutes
 of one another into the same session. This period is configurable at the property level.
