@@ -83,7 +83,7 @@ It is Live
 ----------
 
 The configuration is instantiated once and passed around as a reference,
-and checked before each hit requests, os if you change it the hit request will change accordingly.
+and checked before each hit requests, so if you change it the hit request will change accordingly.
 
 for Example:
 ```as3
@@ -99,6 +99,12 @@ var tracker:WebTracker = new WebTracker( "UA-12345-67", config );
     config.forcePOST = false;
     // use GET to send the hit request
     tracker.pageview( "/hello/world", "Hello World" );
+
+    config.forcePOST = true;
+    // use POST to send the hit request
+    tracker.pageview( "/hello/world", "Hello World" );
+
+// etc.
 ```
 
 
