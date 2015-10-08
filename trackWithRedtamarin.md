@@ -22,6 +22,8 @@ For when you want to track from the command line.
 **Optionals**
   - queue hit requests when there is no Internet connection
 
+See also: [Tracking Scenarios](TrackingScenarios)
+
 Basic Setup
 -----------
 
