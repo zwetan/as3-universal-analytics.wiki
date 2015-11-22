@@ -95,6 +95,11 @@ a clear link to the library eg. https://github.com/zwetan/as3-universal-analytic
 if possible try to refer to the library as "Google Universal Analytics for ActionScript 3.0"
 and/or "as3-universal-analytics" and/or "uanalytics".
 
+for example:
+> Credits:  
+This project use open source software  
+[as3-universal-analytics](https://github.com/zwetan/as3-universal-analytics/) (MPL 2.0)
+
 
 Don't be an a\*\*hole
 ---------------------
