@@ -9,6 +9,14 @@ minimum requirements:
 simply run  
 `$ ant`
 
+> **Note**:  
+> If you are not sure how to setup all those things  
+> command-line, Java, Ant, Flex SDK, etc.  
+> you can follow the detailed instructions  
+> [Redtamarin / Developer Environment](https://github.com/Corsaair/redtamarin/wiki/DeveloperEnvironment)  
+> just ignore the parts related to the C++ compilers
+
+
 Custom Build
 ------------
 
