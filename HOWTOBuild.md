@@ -14,7 +14,8 @@ simply run
 > command-line, Java, Ant, Flex SDK, etc.  
 > you can follow the detailed instructions  
 > [Redtamarin / Developer Environment](https://github.com/Corsaair/redtamarin/wiki/DeveloperEnvironment)  
-> just ignore the parts related to the C++ compilers
+> follow the setup from "The Development Stack"  
+> to "Flex SDK", and ignore the rest.
 
 
 Custom Build
