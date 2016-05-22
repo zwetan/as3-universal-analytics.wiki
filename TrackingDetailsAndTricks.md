@@ -102,7 +102,7 @@ tracker.set( "foo", "bar" );
 because it does not validate against the metadata  
 the data model (`HitModel`) ignores it and do not add it to the data set.
 
-If you want to use a custom parameter you have to prepared it with `&`
+If you want to use a custom parameter you have to prepend it with `&`
 
 This will work
 ```as3
