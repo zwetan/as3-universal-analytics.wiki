@@ -59,6 +59,108 @@ tracker.add( appinfo.toDictionary() );
 ```
 
 
+### Add Custom Parameters to a Tracker
+
+The constants defined in `Tracker` are the predefined data model  
+based on the Measurement Protocol reference.
+
+When you use
+```as3
+tracker.set( Tracker.APP_NAME, "My Game" );
+```
+
+`Tracker.APP_NAME` map to `&an` based on what is defined  
+in the [metadata](https://github.com/zwetan/as3-universal-analytics/blob/master/src/libraries/uanalytics/tracking/Metadata.as)
+```as3
+public function Metadata()
+{
+    //...
+    addAlias( Tracker.APP_NAME, "an" );
+}
+```
+based on the [Measurement Protocol Reference](https://developers.google.com/analytics/devguides/collection/protocol/v1/parameters#an)
+
+> #### Application Name  
+> **Required for all hit types.**  
+> Specifies the application name.  
+> This field is required for all hit types sent to app properties.  
+> For hits sent to web properties, this field is optional.  
+>  
+> | Parameter | Value Type | Default Value | Max Length | Supported Hit Types |
+> |:----------|:-----------|:--------------|:-----------|:--------------------|
+> | an        | text       | None          | 100 Bytes  | all                 |
+>   
+> Example value: `My App`  
+> Example usage: `an=My%20App`
+
+That means you can not use any string
+
+This will fail
+```as3
+tracker.set( "foo", "bar" );
+```
+because it does not validate against the metadata  
+the data model (`HitModel`) ignores it and do not add it to the data set.
+
+If you want to use a custom parameter you have to prepared it with `&`
+
+This will work
+```as3
+tracker.set( "&foo", "bar" );
+```
+
+When the hit request is send to Google Analytics it will add `&foo=bar`.
+
+But be careful with that as the data model does not prevent to override already defined metadata parameters.
+
+Instead of
+```as3
+tracker.set( Tracker.APP_NAME, "My Game" );
+```
+you could use
+```as3
+tracker.set( "&an", "My Game" );
+```
+and it would work
+
+That way you could override some parameters and break the request you send to Google Analytics,
+so be sure to check that your custom parameter is not already defined in the `Metadata` class mentioned above.
+
+Also, this `Metadata` class only validate the naming of the parameters,  
+it does not validate
+  - their value type
+  - their max length
+
+Such validation occurs in the `Tracker` implementation  
+for example [DefaultTracker.pageview()](https://github.com/zwetan/as3-universal-analytics/blob/master/src/libraries/uanalytics/tracker/DefaultTracker.as#L431)
+```as3
+public override function pageview( path:String, title:String = "" ):Boolean
+{
+    // ...
+    if( title && (title.length > 0) )
+    {
+        if( title.length > 1500 )
+        {
+            throw new ArgumentError( "Title is bigger than 1500 bytes." );
+        }
+    }
+}
+```
+
+based on the [Measurement Protocol Reference](https://developers.google.com/analytics/devguides/collection/protocol/v1/parameters#dt)
+
+> #### Document Title  
+> Optional.  
+> The title of the page / document.  
+>  
+> | Parameter | Value Type | Default Value | Max Length | Supported Hit Types |
+> |:----------|:-----------|:--------------|:-----------|:--------------------|
+> | dt        | text       | None          | 1500 Bytes | all                 |
+>   
+> Example value: `Settings`  
+> Example usage: `dt=Settings`
+
+
 ### Throttling
 
 Our library may throttle events, as well as other hits,
