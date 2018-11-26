@@ -37,7 +37,7 @@ if you want to understand how the measurement protocol works.
 [Web Property vs App Property](WebVsAppProperty)  
 The blurry line between Google Analytics properties.
 
-[Google Analytics Services SDK](GoogleAnalyticsServicesSDK)
+[Google Analytics Services SDK](GoogleAnalyticsServicesSDK)  
 Google to Sunset Support for Google Analytics Services SDK, Transitions Mobile Analytics to Firebase.
 
 TODO
