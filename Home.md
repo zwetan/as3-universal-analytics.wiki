@@ -38,7 +38,8 @@ if you want to understand how the measurement protocol works.
 The blurry line between Google Analytics properties.
 
 [Google Analytics Services SDK](GoogleAnalyticsServicesSDK)  
-Google to Sunset Support for Google Analytics Services SDK, Transitions Mobile Analytics to Firebase.
+Google to Sunset Support for Google Analytics Services SDK,  
+Transitions Mobile Analytics to Firebase.
 
 TODO
 
