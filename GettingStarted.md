@@ -25,8 +25,7 @@ When you create new property you will have to chose from
 
 In general, you want to use a **Website** Property.
 
-Technically you can send all Hit types ('pageview', 'screenview', 'event', 'transaction', 'item', 'social', 'exception', 'timing') to both the Web and Mobile app properties,
-but the reports view will be slightly different.
+Use the library to send any kind of Hit types ('pageview', 'screenview', 'event', 'transaction', 'item', 'social', 'exception', 'timing') to the Web property, you will find all the data in the reports view.
 
 See [New Property Behaviour](NewPropertyBehaviour) for the details.  
 See [Old Property Behaviour](OldPropertyBehaviour) for the deprecated behaviour.
